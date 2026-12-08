@@ -10,7 +10,7 @@ import 'dart:ui' as ui;
 import 'package:docudz/data/progress_store.dart';
 import 'package:docudz/data/services_repository.dart';
 import 'package:docudz/models/models.dart';
-import 'package:docudz/state/app_state.dart';
+import 'package:docudz/state/app_cubit.dart';
 import 'package:docudz/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -72,7 +72,7 @@ Map<String, Set<String>> demoTicks() => {
   'cnas': {'c_birth', 'c_id'},
 };
 
-AppState demoState(Catalog catalog, String lang, {DateTime? now, Map<String, Set<String>>? ticks}) => AppState(
+AppCubit demoCubit(Catalog catalog, String lang, {DateTime? now, Map<String, Set<String>>? ticks}) => AppCubit(
   catalog: catalog,
   store: InMemoryProgressStore(seed: ticks ?? demoTicks(), initialLanguage: lang),
   locale: Locale(lang),

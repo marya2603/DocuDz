@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../l10n/gen/app_localizations.dart';
 import '../models/models.dart';
-import '../state/app_state.dart';
+import '../state/app_cubit.dart';
 import '../theme/app_theme.dart';
 import '../widgets/brand.dart';
 import '../widgets/chips.dart';
@@ -32,13 +33,13 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _openService(Service s) {
-    AppScope.read(context).openService(s.id);
+    context.read<AppCubit>().openService(s.id);
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ChecklistScreen(serviceId: s.id)));
   }
 
   @override
   Widget build(BuildContext context) {
-    final state = AppScope.of(context);
+    final state = context.watch<AppCubit>();
     final l = AppLocalizations.of(context);
     final t = Theme.of(context).textTheme;
     final services = state.catalog.services;
@@ -108,7 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   List<Widget> _results(BuildContext context, String q) {
-    final state = AppScope.of(context);
+    final state = context.watch<AppCubit>();
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context);
     final t = Theme.of(context).textTheme;

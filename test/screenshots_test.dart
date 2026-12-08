@@ -12,7 +12,7 @@ import 'package:docudz/screens/checklist_screen.dart';
 import 'package:docudz/screens/home_shell.dart';
 import 'package:docudz/screens/onboarding_screen.dart';
 import 'package:docudz/screens/process_screen.dart';
-import 'package:docudz/state/app_state.dart';
+import 'package:docudz/state/app_cubit.dart';
 import 'package:docudz/widgets/sheets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -31,20 +31,20 @@ Future<void> _shot(
   required String lang,
   required String name,
   Widget? home,
-  AppState? state,
+  AppCubit? state,
   Setup? setup,
   List<String> keys = const [],
 }) async {
   await setPhoneView(tester);
   debugDisableShadows = false; // real elevation shadows in screenshots
   final nav = GlobalKey<NavigatorState>();
-  final appState = state ?? demoState(catalog, lang);
+  final appState = state ?? demoCubit(catalog, lang);
   await tester.pumpWidget(
     RepaintBoundary(
       key: _root,
       child: PhoneChrome(
         rtl: lang == 'ar',
-        child: DocuDzApp(state: appState, navigatorKey: nav, home: home ?? const HomeShell()),
+        child: DocuDzApp(cubit: appState, navigatorKey: nav, home: home ?? const HomeShell()),
       ),
     ),
   );
@@ -164,7 +164,7 @@ void main() {
           t,
           lang: lang,
           name: '02d_checklist_allset',
-          state: demoState(
+          state: demoCubit(
             catalog,
             lang,
             ticks: {
@@ -243,7 +243,7 @@ void main() {
           t,
           lang: lang,
           name: '05b_office_closed',
-          state: demoState(catalog, lang, now: DateTime(2026, 11, 13, 10, 30)), // Friday
+          state: demoCubit(catalog, lang, now: DateTime(2026, 11, 13, 10, 30)), // Friday
           home: const HomeShell(initialIndex: 2),
           setup: (t, nav) => _scroll(t, 300),
           keys: ['office.status', 'office.hours'],

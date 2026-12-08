@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../l10n/gen/app_localizations.dart';
-import '../state/app_state.dart';
+import '../state/app_cubit.dart';
 import '../theme/app_theme.dart';
 import '../widgets/brand.dart';
 import '../widgets/common.dart';
@@ -13,7 +14,7 @@ class OnboardingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final state = AppScope.of(context);
+    final state = context.watch<AppCubit>();
     final l = AppLocalizations.of(context);
     final t = Theme.of(context).textTheme;
     return Scaffold(

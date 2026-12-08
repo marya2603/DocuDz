@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../l10n/gen/app_localizations.dart';
 import '../models/models.dart';
-import '../state/app_state.dart';
+import '../state/app_cubit.dart';
 import '../theme/app_theme.dart';
 import '../widgets/checklist_tile.dart';
 import '../widgets/chips.dart';
@@ -22,7 +23,7 @@ class ChecklistScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final state = AppScope.of(context);
+    final state = context.watch<AppCubit>();
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context);
     final service = state.catalog.service(serviceId);

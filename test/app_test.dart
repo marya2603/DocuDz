@@ -47,7 +47,7 @@ void main() {
 
   group('state', () {
     test('ticking updates progress and next missing document', () {
-      final state = demoState(catalog, 'en');
+      final state = demoCubit(catalog, 'en');
       final passport = catalog.service('passport');
       expect(state.doneCount(passport), 6);
       expect(state.nextMissing(passport)!.id, 'p_residence');
@@ -57,7 +57,7 @@ void main() {
     });
 
     test('calculator: defaults, optional items and quantities', () {
-      final state = demoState(catalog, 'en');
+      final state = demoCubit(catalog, 'en');
       final passport = catalog.service('passport');
       // 6000 stamp + 4x100 photos + 500 blood test + 5x10 copies
       expect(state.total(passport), 6950);
@@ -71,8 +71,8 @@ void main() {
 
   group('widgets', () {
     testWidgets('switching to Arabic flips the layout to RTL', (tester) async {
-      final state = demoState(catalog, 'en');
-      await tester.pumpWidget(DocuDzApp(state: state, home: const HomeShell()));
+      final state = demoCubit(catalog, 'en');
+      await tester.pumpWidget(DocuDzApp(cubit: state, home: const HomeShell()));
       await tester.pumpAndSettle();
       expect(Directionality.of(tester.element(find.byType(HomeShell))), TextDirection.ltr);
       state.setLocale(const Locale('ar'));
@@ -82,10 +82,10 @@ void main() {
 
     testWidgets('checklist checkbox toggles a document', (tester) async {
       await setPhoneView(tester);
-      final state = demoState(catalog, 'en');
+      final state = demoCubit(catalog, 'en');
       await tester.pumpWidget(
         DocuDzApp(
-          state: state,
+          cubit: state,
           home: const ChecklistScreen(serviceId: 'passport'),
         ),
       );
@@ -110,7 +110,7 @@ void main() {
           await setPhoneView(tester);
           tester.platformDispatcher.textScaleFactorTestValue = 1.3;
           addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-          await tester.pumpWidget(DocuDzApp(state: demoState(catalog, lang), home: home));
+          await tester.pumpWidget(DocuDzApp(cubit: demoCubit(catalog, lang), home: home));
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
         });
@@ -133,7 +133,7 @@ void main() {
         tester,
       ) async {
         await setPhoneView(tester);
-        await tester.pumpWidget(DocuDzApp(state: demoState(catalog, 'fr'), home: home));
+        await tester.pumpWidget(DocuDzApp(cubit: demoCubit(catalog, 'fr'), home: home));
         await tester.pumpAndSettle();
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         if (checkContrast) await expectLater(tester, meetsGuideline(textContrastGuideline));

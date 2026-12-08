@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'l10n/gen/app_localizations.dart';
 import 'screens/home_shell.dart';
-import 'state/app_state.dart';
+import 'state/app_cubit.dart';
 import 'theme/app_theme.dart';
 
 class DocuDzApp extends StatelessWidget {
-  const DocuDzApp({super.key, required this.state, this.home, this.navigatorKey});
+  const DocuDzApp({super.key, this.cubit, this.home, this.navigatorKey});
 
-  final AppState state;
+  /// Optional cubit for tests; in production the cubit is provided by
+  /// [BlocProvider] in main.dart.
+  final AppCubit? cubit;
 
   /// Overridable start screen (onboarding on first launch, a given screen in
   /// screenshot tests).
@@ -17,11 +20,12 @@ class DocuDzApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppScope(
-      state: state,
+    final effectiveCubit = cubit ?? context.read<AppCubit>();
+    return BlocProvider.value(
+      value: effectiveCubit,
       child: Builder(
         builder: (context) {
-          final locale = AppScope.of(context).locale;
+          final locale = context.watch<AppCubit>().locale;
           return MaterialApp(
             navigatorKey: navigatorKey,
             debugShowCheckedModeBanner: false,

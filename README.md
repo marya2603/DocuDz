@@ -74,7 +74,7 @@ lib/
   l10n/app_{en,fr,ar}.arb   UI strings (ICU plurals incl. Arabic forms); gen/ is generated
   models/models.dart        Service, DocumentItem, FeeItem, ProcessStep, Office, ...
   data/                     ServicesRepository (JSON -> Catalog), ProgressStore
-  state/app_state.dart      ChangeNotifier + InheritedNotifier (no extra package)
+  state/app_cubit.dart        flutter_bloc Cubit + immutable AppState
   utils/format.dart         locale-aware money, dates, weekdays (ar_DZ)
   screens/                  one file per screen
   widgets/                  reusable components (cards, tiles, stamps, sheets, ...)
@@ -87,9 +87,9 @@ test/
   screenshot_harness.dart   font loading, phone frame, PNG capture, anchors
 ```
 
-Dependencies are deliberately minimal: `flutter_localizations`, `intl`. No
-network packages, no `google_fonts` (fonts are bundled), no state-management
-package.
+Dependencies are deliberately minimal: `flutter_localizations`, `intl`,
+`flutter_bloc` (Cubit state management), `equatable`. No network packages,
+no `google_fonts` (fonts are bundled).
 
 ## Design rationale
 
