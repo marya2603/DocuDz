@@ -207,7 +207,7 @@
   "upToDate": "Your checklists are up to date.",
   "trustSection": "Trust & privacy",
   "privacyTitle": "Your data stays on this phone",
-  "privacyBody": "Only your ticks and your language are saved. No account, no tracking.",
+  "privacyBody": "Your ticks and language stay on this phone. If you create an account, only your name and email are stored, by Firebase. No tracking.",
   "premiumTitle": "DocuDZ Premium",
   "premiumPrice": "500 {currency} / year",
   "@premiumPrice": {
@@ -271,5 +271,35 @@
   "officeKindLabel": "Where to submit",
   "onbFeat1": "Checklists that work offline",
   "onbFeat2": "Stamp costs added up for you",
-  "onbFeat3": "The right office, days and hours"
+  "onbFeat3": "The right office, days and hours",
+    "navProfile": "Profile",
+  "profileSignInPrompt": "Sign in to see your profile and history.",
+  "profileLogin": "Log in",
+  "profileHistory": "History",
+  "profileHistoryEmpty": "No services started yet.",
+  "profileCompleted": "Completed",
+  "profileCompletedOn": "Completed on {date}",
+  "@profileCompletedOn": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "profileInProgress": "In progress ({done} of {total} documents)",
+  "@profileInProgress": {
+    "placeholders": { "done": { "type": "int" }, "total": { "type": "int" } }
+  },
+  "profileMemberSince": "Member since {date}",
+  "@profileMemberSince": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "profileLogout": "Log out",
+  "profileLogoutConfirm": "Log out of your account?",
+  "profileCancel": "Cancel",
+  "authLoginTitle": "Log in",
+  "authSignupTitle": "Create an account",
+  "authName": "Name",
+  "authEmail": "Email",
+  "authPassword": "Password",
+  "authSignupAction": "Sign up",
+  "authNoAccount": "No account yet? Sign up",
+  "authHaveAccount": "Already have an account? Log in",
+  "authError": "Something went wrong. Check your details and your internet connection."
 }

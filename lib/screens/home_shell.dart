@@ -5,9 +5,10 @@ import '../theme/app_theme.dart';
 import 'cost_calculator_screen.dart';
 import 'home_screen.dart';
 import 'office_screen.dart';
+import 'profile_screen.dart';
 import 'settings_screen.dart';
 
-/// Root with the 4-tab bottom navigation: Home, Costs, Offices, Settings.
+/// Root with the 5-tab bottom navigation: Home, Costs, Offices, Settings, Profile.
 /// Checklist and Steps are pushed on top (focused task flows, no tab bar).
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key, this.initialIndex = 0});
@@ -34,6 +35,7 @@ class HomeShellState extends State<HomeShell> {
           const CostCalculatorScreen(),
           const OfficeScreen(),
           const SettingsScreen(),
+          const ProfileScreen(),
         ],
       ),
       bottomNavigationBar: DecoratedBox(
@@ -64,6 +66,11 @@ class HomeShellState extends State<HomeShell> {
               icon: const Icon(Icons.settings_outlined),
               selectedIcon: const Icon(Icons.settings_rounded),
               label: l.navSettings,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.person_outline),
+              selectedIcon: const Icon(Icons.person_rounded),
+              label: l.navProfile,
             ),
           ],
         ),

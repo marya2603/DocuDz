@@ -50,6 +50,6 @@ desktop.ini
 
 # Untracked project copy / build artifacts
 /docudz/
-"" 
-"# Untracked project copy" 
-"/docudz/" 
+
+# Firebase config (public repo)
+android/app/google-services.json

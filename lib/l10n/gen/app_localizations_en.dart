@@ -306,7 +306,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyTitle => 'Your data stays on this phone';
 
   @override
-  String get privacyBody => 'Only your ticks and your language are saved. No account, no tracking.';
+  String get privacyBody =>
+      'Your ticks and language stay on this phone. If you create an account, only your name and email are stored, by Firebase. No tracking.';
 
   @override
   String get premiumTitle => 'DocuDZ Premium';
@@ -414,4 +415,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onbFeat3 => 'The right office, days and hours';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get profileSignInPrompt => 'Sign in to see your profile and history.';
+
+  @override
+  String get profileLogin => 'Log in';
+
+  @override
+  String get profileHistory => 'History';
+
+  @override
+  String get profileHistoryEmpty => 'No services started yet.';
+
+  @override
+  String get profileCompleted => 'Completed';
+
+  @override
+  String profileCompletedOn(String date) {
+    return 'Completed on $date';
+  }
+
+  @override
+  String profileInProgress(int done, int total) {
+    return 'In progress ($done of $total documents)';
+  }
+
+  @override
+  String profileMemberSince(String date) {
+    return 'Member since $date';
+  }
+
+  @override
+  String get profileLogout => 'Log out';
+
+  @override
+  String get profileLogoutConfirm => 'Log out of your account?';
+
+  @override
+  String get profileCancel => 'Cancel';
+
+  @override
+  String get authLoginTitle => 'Log in';
+
+  @override
+  String get authSignupTitle => 'Create an account';
+
+  @override
+  String get authName => 'Name';
+
+  @override
+  String get authEmail => 'Email';
+
+  @override
+  String get authPassword => 'Password';
+
+  @override
+  String get authSignupAction => 'Sign up';
+
+  @override
+  String get authNoAccount => 'No account yet? Sign up';
+
+  @override
+  String get authHaveAccount => 'Already have an account? Log in';
+
+  @override
+  String get authError => 'Something went wrong. Check your details and your internet connection.';
 }

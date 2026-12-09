@@ -87,9 +87,9 @@ test/
   screenshot_harness.dart   font loading, phone frame, PNG capture, anchors
 ```
 
-Dependencies are deliberately minimal: `flutter_localizations`, `intl`,
-`flutter_bloc` (Cubit state management), `equatable`. No network packages,
-no `google_fonts` (fonts are bundled).
+Dependencies are deliberately minimal: `flutter_localizations`, `intl`. No
+network packages, no `google_fonts` (fonts are bundled), no state-management
+package.
 
 ## Design rationale
 

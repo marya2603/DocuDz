@@ -307,7 +307,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get privacyTitle => 'Vos données restent sur ce téléphone';
 
   @override
-  String get privacyBody => 'Seuls vos cochages et votre langue sont enregistrés. Pas de compte, pas de pistage.';
+  String get privacyBody =>
+      'Vos cochages et votre langue restent sur ce téléphone. Si vous créez un compte, seuls votre nom et votre e-mail sont stockés, par Firebase. Pas de pistage.';
 
   @override
   String get premiumTitle => 'DocuDZ Premium';
@@ -415,4 +416,73 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get onbFeat3 => 'Le bon bureau, les bons horaires';
+
+  @override
+  String get navProfile => 'Profil';
+
+  @override
+  String get profileSignInPrompt => 'Connectez-vous pour voir votre profil et votre historique.';
+
+  @override
+  String get profileLogin => 'Se connecter';
+
+  @override
+  String get profileHistory => 'Historique';
+
+  @override
+  String get profileHistoryEmpty => 'Aucune démarche commencée.';
+
+  @override
+  String get profileCompleted => 'Terminé';
+
+  @override
+  String profileCompletedOn(String date) {
+    return 'Terminé le $date';
+  }
+
+  @override
+  String profileInProgress(int done, int total) {
+    return 'En cours ($done documents sur $total)';
+  }
+
+  @override
+  String profileMemberSince(String date) {
+    return 'Membre depuis le $date';
+  }
+
+  @override
+  String get profileLogout => 'Se déconnecter';
+
+  @override
+  String get profileLogoutConfirm => 'Se déconnecter de votre compte ?';
+
+  @override
+  String get profileCancel => 'Annuler';
+
+  @override
+  String get authLoginTitle => 'Connexion';
+
+  @override
+  String get authSignupTitle => 'Créer un compte';
+
+  @override
+  String get authName => 'Nom';
+
+  @override
+  String get authEmail => 'E-mail';
+
+  @override
+  String get authPassword => 'Mot de passe';
+
+  @override
+  String get authSignupAction => 'S\'inscrire';
+
+  @override
+  String get authNoAccount => 'Pas de compte ? Inscrivez-vous';
+
+  @override
+  String get authHaveAccount => 'Déjà un compte ? Connectez-vous';
+
+  @override
+  String get authError => 'Une erreur est survenue. Vérifiez vos informations et votre connexion internet.';
 }

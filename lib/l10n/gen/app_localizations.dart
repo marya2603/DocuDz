@@ -594,7 +594,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In en, this message translates to:
-  /// **'Only your ticks and your language are saved. No account, no tracking.'**
+  /// **'Your ticks and language stay on this phone. If you create an account, only your name and email are stored, by Firebase. No tracking.'**
   String get privacyBody;
 
   /// No description provided for @premiumTitle.
@@ -794,6 +794,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The right office, days and hours'**
   String get onbFeat3;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
+  /// No description provided for @profileSignInPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to see your profile and history.'**
+  String get profileSignInPrompt;
+
+  /// No description provided for @profileLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get profileLogin;
+
+  /// No description provided for @profileHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get profileHistory;
+
+  /// No description provided for @profileHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No services started yet.'**
+  String get profileHistoryEmpty;
+
+  /// No description provided for @profileCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get profileCompleted;
+
+  /// No description provided for @profileCompletedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed on {date}'**
+  String profileCompletedOn(String date);
+
+  /// No description provided for @profileInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress ({done} of {total} documents)'**
+  String profileInProgress(int done, int total);
+
+  /// No description provided for @profileMemberSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Member since {date}'**
+  String profileMemberSince(String date);
+
+  /// No description provided for @profileLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get profileLogout;
+
+  /// No description provided for @profileLogoutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out of your account?'**
+  String get profileLogoutConfirm;
+
+  /// No description provided for @profileCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get profileCancel;
+
+  /// No description provided for @authLoginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get authLoginTitle;
+
+  /// No description provided for @authSignupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get authSignupTitle;
+
+  /// No description provided for @authName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get authName;
+
+  /// No description provided for @authEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmail;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPassword;
+
+  /// No description provided for @authSignupAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get authSignupAction;
+
+  /// No description provided for @authNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'No account yet? Sign up'**
+  String get authNoAccount;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Log in'**
+  String get authHaveAccount;
+
+  /// No description provided for @authError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Check your details and your internet connection.'**
+  String get authError;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

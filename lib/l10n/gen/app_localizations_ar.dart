@@ -328,7 +328,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get privacyTitle => 'بياناتك تبقى في هاتفك';
 
   @override
-  String get privacyBody => 'لا يُحفظ إلا تأشيراتك واللغة. لا حساب ولا تتبع.';
+  String get privacyBody =>
+      'تأشيراتك ولغتك تبقى في هاتفك. إن أنشأت حساباً فلا يُخزَّن إلا اسمك وبريدك الإلكتروني لدى Firebase. لا تتبع.';
 
   @override
   String get premiumTitle => 'DocuDZ بريميوم';
@@ -436,4 +437,73 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onbFeat3 => 'المكتب الصحيح وأيام وساعات العمل';
+
+  @override
+  String get navProfile => 'حسابي';
+
+  @override
+  String get profileSignInPrompt => 'سجّل الدخول لعرض ملفك الشخصي وسجلّك.';
+
+  @override
+  String get profileLogin => 'تسجيل الدخول';
+
+  @override
+  String get profileHistory => 'السجل';
+
+  @override
+  String get profileHistoryEmpty => 'لم تبدأ أي خدمة بعد.';
+
+  @override
+  String get profileCompleted => 'مكتملة';
+
+  @override
+  String profileCompletedOn(String date) {
+    return 'اكتملت في $date';
+  }
+
+  @override
+  String profileInProgress(int done, int total) {
+    return 'قيد التحضير ($done من $total وثائق)';
+  }
+
+  @override
+  String profileMemberSince(String date) {
+    return 'عضو منذ $date';
+  }
+
+  @override
+  String get profileLogout => 'تسجيل الخروج';
+
+  @override
+  String get profileLogoutConfirm => 'هل تريد تسجيل الخروج من حسابك؟';
+
+  @override
+  String get profileCancel => 'إلغاء';
+
+  @override
+  String get authLoginTitle => 'تسجيل الدخول';
+
+  @override
+  String get authSignupTitle => 'إنشاء حساب';
+
+  @override
+  String get authName => 'الاسم';
+
+  @override
+  String get authEmail => 'البريد الإلكتروني';
+
+  @override
+  String get authPassword => 'كلمة السر';
+
+  @override
+  String get authSignupAction => 'إنشاء الحساب';
+
+  @override
+  String get authNoAccount => 'ليس لديك حساب؟ أنشئ حساباً';
+
+  @override
+  String get authHaveAccount => 'لديك حساب؟ سجّل الدخول';
+
+  @override
+  String get authError => 'حدث خطأ. تحقق من بياناتك ومن اتصالك بالإنترنت.';
 }
