@@ -1,7 +1,13 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
 class AppUser {
-  const AppUser({required this.name, required this.email, this.createdAt});
+  const AppUser({
+    required this.uid,
+    required this.name,
+    required this.email,
+    this.createdAt,
+  });
+  final String uid;
   final String name;
   final String email;
   final DateTime? createdAt;
@@ -20,7 +26,8 @@ class FirebaseAuthRepository implements AuthRepository {
 
   AppUser? _map(User? u) => u == null
       ? null
-      : AppUser(
+          : AppUser(
+          uid: u.uid,
           name: u.displayName ?? '',
           email: u.email ?? '',
           createdAt: u.metadata.creationTime,
@@ -57,11 +64,13 @@ class FakeAuthRepository implements AuthRepository {
   @override
   Stream<AppUser?> get changes => const Stream.empty();
   @override
-  Future<void> signUp(String name, String email, String password) async =>
-      _user = AppUser(name: name, email: email, createdAt: DateTime.now());
+    Future<void> signUp(String name, String email, String password) async =>
+      _user = AppUser(
+          uid: 'fake', name: name, email: email, createdAt: DateTime.now());
   @override
   Future<void> login(String email, String password) async =>
-      _user = AppUser(name: 'Test', email: email, createdAt: DateTime.now());
+      _user = AppUser(
+          uid: 'fake', name: 'Test', email: email, createdAt: DateTime.now());
   @override
   Future<void> logout() async => _user = null;
 }

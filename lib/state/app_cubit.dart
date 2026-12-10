@@ -147,6 +147,18 @@ class AppCubit extends Cubit<AppState> {
     _store.saveLanguage(locale.languageCode);
     emit(state.copyWith(locale: locale));
   }
+  void persistLocale() => _store.saveLanguage(state.locale.languageCode);
+    /// Switch to another account's progress (null = guest) and reload it.
+  void setUser(String? uid) {
+    if ((uid ?? 'guest') == _store.userKey) return;
+    _store.switchUser(uid);
+    emit(AppState(
+      catalog: catalog,
+      locale: state.locale,
+      ticks: _store.loadTicks(),
+      wilayaCode: state.wilayaCode,
+    ));
+  }
 
   // ---- Checklist (delegated to state) --------------------------------------
 

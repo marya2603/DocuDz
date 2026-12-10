@@ -16,14 +16,17 @@ Future<void> main() async {
   // Date symbols for ar_DZ / fr / en are compiled in: no network needed.
   await initializeDateFormatting();
   await Firebase.initializeApp();
-  final catalog = await const ServicesRepository().load(rootBundle);
-  final store = InMemoryProgressStore();
+   final catalog = await const ServicesRepository().load(rootBundle);
+  final auth = FirebaseAuthRepository();
+  final store = await SqliteProgressStore.open();
+  store.switchUser(auth.currentUser?.uid); // restored session -> its progress
   final firstLaunch = store.loadLanguage() == null;
   final cubit = AppCubit(catalog: catalog, store: store);
+  auth.changes.listen((user) => cubit.setUser(user?.uid));
   runApp(BlocProvider.value(
     value: cubit,
     child: DocuDzApp(
-      auth: FirebaseAuthRepository(),
+      auth: auth,
       home: firstLaunch ? const OnboardingScreen() : null,
     ),
   ));

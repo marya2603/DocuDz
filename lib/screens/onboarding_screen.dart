@@ -83,10 +83,13 @@ class OnboardingScreen extends StatelessWidget {
                       ),
                     const Spacer(),
                     const SizedBox(height: AppSpacing.md),
-                    FilledButton(
-                      onPressed: () =>
-                          Navigator.of(context)
-                              .pushReplacement(MaterialPageRoute<void>(builder: (_) => const HomeShell())),
+                                        FilledButton(
+                      onPressed: () {
+                        state.persistLocale();
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute<void>(builder: (_) => const HomeShell()),
+                        );
+                      },
                       child: Text(l.continueButton),
                     ),
                     const SizedBox(height: AppSpacing.md),

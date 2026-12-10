@@ -14,7 +14,7 @@ trips to the office.
 > must be verified against official sources before any release.
 
 Team: **DRIS Fadia, NEFRAOUI Marya**, ENSIA (National School of Artificial Intelligence, Algeria).
-UI/UX submission, 12 November 2026.
+UI/UX submission, 12 November 2026. Mobile app submission, 12 December 2026.
 
 ---
 
@@ -22,6 +22,24 @@ UI/UX submission, 12 November 2026.
 
 Prerequisites: Flutter **3.47** stable or newer (Dart 3.13), Android SDK, and an
 Android device or emulator (Android 7.0+; designed for Android 10 on 2 GB RAM).
+Use an Android target: the local database (sqflite) and Firebase setup do not
+run on Chrome or Windows.
+
+### Firebase setup (required once)
+
+Accounts use Firebase Authentication. The config file is **not committed**
+(the repository is public), so each developer needs their own:
+
+1. Create a project in the [Firebase console](https://console.firebase.google.com)
+   and add an **Android app** with the `applicationId` from
+   `android/app/build.gradle.kts`.
+2. Download `google-services.json` and place it in `android/app/`.
+3. In **Authentication → Sign-in method**, enable **Email/Password**.
+
+Without this file the app crashes at start-up, because `Firebase.initializeApp()`
+cannot find its configuration.
+
+### Launch
 
 ```bash
 flutter pub get
@@ -30,15 +48,19 @@ flutter run
 
 The first launch shows the language picker (Arabic, French, English); the
 language can be changed at any time in **Settings**, which flips the whole app
-to right-to-left for Arabic.
+to right-to-left for Arabic. The app is fully usable without an account.
 
 ### Tests and screenshots
 
 ```bash
-flutter analyze                         # clean
-flutter test                            # 72 tests: behaviour, accessibility, screenshots
+flutter analyze                         # static analysis
+flutter test                            # behaviour, accessibility, screenshots
 flutter test test/screenshots_test.dart # regenerates screenshots/<en|fr|ar>/*.png
 ```
+
+Tests never start Firebase or SQLite: they use `InMemoryProgressStore` and
+`FakeAuthRepository`, which `DocuDzApp` falls back to when no repository is
+passed.
 
 Screenshots are rendered headlessly (no emulator) at 1080 x 2400 px
 (412 x 915 dp at 2.625 dpr). The test loads the real bundled fonts and the
@@ -49,6 +71,9 @@ place the numbered callouts in the design PDF.
 
 ## The screens
 
+The bottom navigation has five tabs: **Home, Costs, Offices, Settings, Profile**.
+Checklist and Steps are pushed on top as focused task flows (no tab bar).
+
 | # | Screen | Features | Screenshot (EN) |
 |---|--------|----------|-----------------|
 | S1 | Home / service catalogue: greeting, search, continue card, 4 services with progress and "verified" stamps, offline chip, bottom navigation | F1 F2 F7 F8 | `screenshots/en/01_home.png` |
@@ -57,39 +82,77 @@ place the numbered callouts in the design PDF.
 | S4 | Step-by-step process: timeline with "Tip to avoid an extra trip" callouts | F5 F4 | `04_steps.png` |
 | S5 | Office information: wilaya selector, office, address, opening days, open now / closed today, offline map placeholder, Open in Maps | F6 F7 | `05_office.png`, `05b_office_closed.png` |
 | S6 | Settings: language, Not an official service, last content update + Check for updates, privacy, Premium teaser (not in v1), About | F8 F7 | `06_settings.png` |
+| S7 | Profile: account name, email, member-since date, history of started services ("In progress (6 of 9 documents)" or "Completed"), log out with confirmation. Signed out: prompt with Log in / Sign up buttons | F9 | not yet captured |
+| S8 | Log in and Sign up: email and password (name at sign-up), loading state, error message, switch between the two | F9 | not yet captured |
 | + | Onboarding / language pick, all-set state, Report-an-error sheet, empty search, search results | | `07_*`, `02d_*`, `02e_*`, `08_*` |
 
 Feature codes: F1 offline checklist per service · F2 tick-off with local progress ·
 F3 stamp cost calculator · F4 where to get each document · F5 step-by-step
 procedure · F6 office info per wilaya · F7 Last verified + Report an error ·
-F8 language switch AR / FR / EN.
+F8 language switch AR / FR / EN · F9 optional account (sign up, log in, log out,
+per-account history).
+
+## Accounts and progress
+
+- **Optional account.** Email and password through Firebase Authentication
+  (`firebase_auth`). Passwords are never stored or hashed by the app. The only
+  data kept on Firebase's servers is the name and email.
+- **Offline use.** Creating an account and the first login need internet once.
+  The session is then stored on the device, so the app opens already logged in
+  and keeps working offline until the user logs out.
+- **"Continue without account".** Nothing forces a login. A guest uses every
+  checklist feature; the Profile tab just shows a Log in / Sign up prompt.
+- **Progress per account.** Ticked documents are saved in SQLite under the
+  current user id. Logging out switches to the guest progress; logging in as
+  another account shows only that account's progress, and the first account's
+  progress comes back when it logs in again. Progress made as a guest stays with
+  the guest and is not transferred to a new account.
+- **History.** The Profile tab lists every service with at least one ticked
+  document: "In progress (X of Y documents)" or "Completed".
+- **Language** is a device setting, shared by all accounts.
 
 ## Project structure
 
 ```
 lib/
-  main.dart                 start-up: date symbols, JSON catalogue, onboarding
-  app.dart                  MaterialApp, locale, theme, localisation delegates
+  main.dart                 start-up: Firebase, date symbols, JSON catalogue, SQLite store, onboarding
+  app.dart                  MaterialApp, locale, theme, localisation delegates, AuthRepository provider
   theme/app_theme.dart      design tokens (colour, type, spacing, radius) + M3 theme
   l10n/app_{en,fr,ar}.arb   UI strings (ICU plurals incl. Arabic forms); gen/ is generated
   models/models.dart        Service, DocumentItem, FeeItem, ProcessStep, Office, ...
-  data/                     ServicesRepository (JSON -> Catalog), ProgressStore
-  state/app_cubit.dart        flutter_bloc Cubit + immutable AppState
+  data/
+    services_repository.dart  JSON -> Catalog
+    progress_store.dart       ProgressStore interface, InMemoryProgressStore (tests), SqliteProgressStore
+    auth_repository.dart      AuthRepository interface, FirebaseAuthRepository, FakeAuthRepository (tests)
+  state/app_cubit.dart      flutter_bloc Cubit + immutable AppState
   utils/format.dart         locale-aware money, dates, weekdays (ar_DZ)
-  screens/                  one file per screen
+  screens/                  one file per screen (incl. profile, login, signup)
   widgets/                  reusable components (cards, tiles, stamps, sheets, ...)
 assets/
   data/services.json        illustrative content in 3 languages
   fonts/                    Plus Jakarta Sans + IBM Plex Sans Arabic (OFL)
+android/app/google-services.json   Firebase config (not committed, see above)
 test/
   app_test.dart             behaviour + accessibility + 130% text-scale tests
+  app_cubit_test.dart       state tests
   screenshots_test.dart     headless screenshot generation
   screenshot_harness.dart   font loading, phone frame, PNG capture, anchors
 ```
 
-Dependencies are deliberately minimal: `flutter_localizations`, `intl`. No
-network packages, no `google_fonts` (fonts are bundled), no state-management
-package.
+Dependencies: `flutter_localizations`, `intl`, `flutter_bloc`, `equatable`,
+`firebase_core`, `firebase_auth`, `sqflite`, `path`. No `google_fonts` (fonts
+are bundled).
+
+## Course requirements
+
+| Requirement | Status |
+|-------------|--------|
+| Cubit | Done: `AppCubit` with an immutable `AppState` (flutter_bloc) |
+| Local database | Done: SQLite (`sqflite`), tables `ticks` (per user) and `prefs` |
+| Localisation | Done: Arabic (RTL), French, English, switchable at runtime |
+| Backend (partial) | Done: Firebase Authentication (email and password) |
+| Minimal external services | Firebase Auth; Open in Maps via `url_launcher` is planned |
+| FCM (minimal) | Planned |
 
 ## Design rationale
 
@@ -138,12 +201,20 @@ as 3/8 stay left-to-right; amounts keep their sign with a bidi mark.
 
 ## Decisions and assumptions
 
-- **Persistence:** v1 will seed a SQLite database (sqflite) from the bundled JSON
-  and persist ticks and language there. This UI build keeps them in memory behind
-  the `ProgressStore` interface, so the screens will not change.
-- **Open in Maps / Report an error:** shown as UI; in v1 they hand off to the
-  Maps app (`geo:` intent, e.g. via url_launcher) and queue reports for sending
-  when online. No network code is included here.
+- **Persistence:** ticks and the language are saved in a local SQLite database
+  (`docudz.db`) behind the `ProgressStore` interface. The store loads everything
+  into memory at start-up and writes each change through to SQLite, so the Cubit
+  and the screens stay synchronous. Tests use the in-memory implementation.
+- **Authentication:** Firebase Authentication behind the `AuthRepository`
+  interface, so tests and screenshots run on a fake and never start Firebase.
+  The Firebase config file is kept out of the public repository.
+- **Privacy:** ticks and language stay on the phone. If the user creates an
+  account, only the name and email are stored, by Firebase. No tracking.
+- **Report an error / Open in Maps:** still UI only. Open in Maps will hand off
+  to the Maps app (`geo:` intent via `url_launcher`); reports will be queued and
+  sent when online.
+- **Push notifications:** Firebase Cloud Messaging is planned as a minimal
+  integration (permission, token, test notification).
 - **Numbers:** Western digits (0-9) in all languages, as used in Algeria; space
   grouping in French and Arabic (6 000), commas in English (6,000). Currency
   label: DZD (EN), DA (FR), د.ج (AR).
