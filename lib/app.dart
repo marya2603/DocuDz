@@ -14,6 +14,7 @@ class DocuDzApp extends StatelessWidget {
     this.home,
     this.navigatorKey,
     this.auth,
+    this.messengerKey,
   });
 
   /// Optional cubit for tests; in production the cubit is provided by
@@ -28,6 +29,7 @@ class DocuDzApp extends StatelessWidget {
   /// Real Firebase repository in production. Tests leave it null and get a
   /// [FakeAuthRepository], so Firebase never starts in tests.
   final AuthRepository? auth;
+  final GlobalKey<ScaffoldMessengerState>? messengerKey;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +55,7 @@ class DocuDzApp extends StatelessWidget {
               // Language switch is instant: no theme cross-fade on low-end phones.
               themeAnimationDuration: Duration.zero,
               home: home ?? const HomeShell(),
+              scaffoldMessengerKey: messengerKey,
             );
           },
         ),

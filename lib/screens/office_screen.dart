@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import '../models/models.dart';
 import '../state/app_cubit.dart';
 import '../theme/app_theme.dart';
 import '../widgets/chips.dart';
@@ -96,8 +98,12 @@ class OfficeScreen extends StatelessWidget {
                               width: double.infinity,
                               child: FilledButton.icon(
                                 key: const ValueKey('office.maps'),
-                                onPressed: () =>
-                                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.mapsSnack))),
+                                onPressed: () => _openMaps(
+                                  context,
+                                  office,
+                                  office.name.of(locale),
+                                  l.mapsSnack,
+                                ),
                                 icon: const Icon(Icons.directions_rounded),
                                 label: Text(l.openInMaps),
                               ),
@@ -156,4 +162,28 @@ class OfficeScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Opens the Maps app at the office location; falls back to the browser,
+/// then to a SnackBar message if nothing can handle the link.
+Future<void> _openMaps(
+  BuildContext context,
+  Office office,
+  String label,
+  String fallbackMessage,
+) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final geo = Uri.parse(
+    'geo:${office.lat},${office.lng}?q=${office.lat},${office.lng}(${Uri.encodeComponent(label)})',
+  );
+  final web = Uri.parse(
+    'https://www.google.com/maps/search/?api=1&query=${office.lat},${office.lng}',
+  );
+  try {
+    if (await launchUrl(geo, mode: LaunchMode.externalApplication)) return;
+    if (await launchUrl(web, mode: LaunchMode.externalApplication)) return;
+  } catch (_) {
+    // fall through to the message below
+  }
+  messenger.showSnackBar(SnackBar(content: Text(fallbackMessage)));
 }
